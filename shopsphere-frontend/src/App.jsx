@@ -14,7 +14,7 @@ import Registration from "./Registration.jsx";
 import PasswordRecovery from "./PasswordRecovery.jsx";
 import "./index.css";
 
-const API = "http://localhost:8080/api/v1";
+const API = "https://shopsphere-7haa.onrender.com/api/v1";
 
 const navigation = [
   { name: "Dashboard", icon: LayoutDashboard },
