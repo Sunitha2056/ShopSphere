@@ -63,7 +63,6 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
 
-                // Public authentication endpoints
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/v1/auth/forgot-password",
@@ -89,24 +88,20 @@ public class SecurityConfig {
                     "/api/v1/business/my-status"
                 ).hasRole("BusinessOwner")
 
-                // Anyone can view products
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/v1/products/**"
                 ).permitAll()
 
-                // Admin and BusinessOwner can manage products
                 .requestMatchers(
                     "/api/v1/products/**"
                 ).hasAnyRole("Admin", "BusinessOwner")
 
-                // Inventory and payments: Admin only
                 .requestMatchers(
                     "/api/v1/inventory/**",
                     "/api/v1/payments/**"
                 ).hasRole("Admin")
 
-                // Orders access
                 .requestMatchers(
                     "/api/v1/orders/**"
                 ).hasAnyRole("Admin", "Customer")
@@ -136,7 +131,8 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
             "http://localhost:5173",
-            "http://localhost:5174"
+            "http://localhost:5174",
+            "https://shop-sphere-iota-silk.vercel.app"
         ));
 
         config.setAllowedMethods(List.of(
@@ -147,10 +143,9 @@ public class SecurityConfig {
             "OPTIONS"
         ));
 
-        config.setAllowedHeaders(List.of(
-            "Authorization",
-            "Content-Type"
-        ));
+        config.setAllowedHeaders(List.of("*"));
+
+        config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
